@@ -25,6 +25,7 @@ import '../../index.css';
 import styles from './app.module.css';
 
 type TLocationState = { background?: ReturnType<typeof useLocation> };
+type TAuthLocationState = { from?: { pathname: string } };
 
 const ProtectedRoute = ({
   onlyUnAuth = false,
@@ -35,8 +36,9 @@ const ProtectedRoute = ({
 }): React.JSX.Element => {
   const { user, isAuthChecked } = useSelector(selectUser);
   const location = useLocation();
+  const state = location.state as TAuthLocationState | null;
   if (!isAuthChecked) return <Preloader />;
-  if (onlyUnAuth && user) return <Navigate to="/" replace />;
+  if (onlyUnAuth && user) return <Navigate to={state?.from?.pathname ?? '/'} replace />;
   if (!onlyUnAuth && !user)
     return <Navigate to="/login" replace state={{ from: location }} />;
   return children;

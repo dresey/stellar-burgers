@@ -57,6 +57,8 @@ export const updateUser = createAsyncThunk(
 );
 export const logoutUser = createAsyncThunk('user/logout', async () => {
   await logoutApi();
+  deleteCookie('accessToken');
+  localStorage.removeItem('refreshToken');
 });
 const userSlice = createSlice({
   name: 'user',
@@ -104,8 +106,6 @@ const userSlice = createSlice({
       })
       .addCase(logoutUser.fulfilled, (state) => {
         Object.assign(state, { ...initialState, isAuthChecked: true });
-        deleteCookie('accessToken');
-        localStorage.removeItem('refreshToken');
       })
       .addCase(registerUser.rejected, setRequestError)
       .addCase(loginUser.rejected, setRequestError)
