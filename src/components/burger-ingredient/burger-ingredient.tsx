@@ -1,26 +1,18 @@
-import { selectConstructor } from '@selectors';
 import { addIngredient } from '@slices/constructorSlice';
 import { BurgerIngredientUI } from '@ui';
 import { memo } from 'react';
 import { useLocation } from 'react-router-dom';
 
-import { useDispatch, useSelector } from '@services/store';
+import { useDispatch } from '@services/store';
 
 import type { TBurgerIngredientProps } from './type';
 
 export const BurgerIngredient = memo(function BurgerIngredient({
   ingredient,
+  count,
 }: TBurgerIngredientProps): React.JSX.Element {
   const location = useLocation();
   const dispatch = useDispatch();
-  const { bun, ingredients } = useSelector(selectConstructor);
-
-  const ingredientCount =
-    ingredient.type === 'bun'
-      ? bun?._id === ingredient._id
-        ? 2
-        : 0
-      : ingredients.filter((item) => item._id === ingredient._id).length;
 
   const handleAdd = (): void => {
     dispatch(addIngredient(ingredient));
@@ -29,7 +21,7 @@ export const BurgerIngredient = memo(function BurgerIngredient({
   return (
     <BurgerIngredientUI
       ingredient={ingredient}
-      count={ingredientCount}
+      count={count}
       locationState={{ background: location }}
       handleAdd={handleAdd}
     />
